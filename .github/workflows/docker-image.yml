@@ -30,8 +30,8 @@ jobs:
       - name: Build and push backend image
         uses: docker/build-push-action@v5
         with:
-          context: ./backend                          # Folder containing backend Dockerfile
-          file: ./Jobtracker-333/backend/Dockerfile                  # Path to backend Dockerfile
+          context: ./backend/JobPortalTest                         # Folder containing backend Dockerfile
+          file: ./backend/JobPortalTest/backend.Dockerfile                  # Path to backend Dockerfile
           push: true
           tags: namrafathima1102/docker-backend:cicd # Your Docker Hub repo/tag
 
@@ -39,7 +39,7 @@ jobs:
       - name: Build and push frontend image
         uses: docker/build-push-action@v5
         with:
-          context: ./frontend                         # Folder containing frontend Dockerfile
-          file: ./Jobtracker-333/frontend/JobPortal/Dockerfile                 # Path to frontend Dockerfile
+          context: ./frontend/JobPortal                       # Folder containing frontend Dockerfile
+          file: ./frontend/JobPortal/frontend.Dockerfile                # Path to frontend Dockerfile
           push: true
           tags: namrafathima1102/docker-frontend:cicd # Your Docker Hub repo/tag
