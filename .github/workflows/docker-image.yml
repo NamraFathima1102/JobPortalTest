@@ -1,0 +1,45 @@
+name: Docker Fullstack CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout repository
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # 2️⃣ Set up Docker Buildx
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # 3️⃣ Login to Docker Hub
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}     # Docker Hub access token stored in secrets
+
+      # 4️⃣ Build and push backend image
+      - name: Build and push backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend/JobPortalTest                         # Folder containing backend Dockerfile
+          file: ./backend/JobPortalTest/backend.Dockerfile                  # Path to backend Dockerfile
+          push: true
+          tags: namrafathima1102/docker-backend:cicd # Your Docker Hub repo/tag
+
+      # 5️⃣ Build and push frontend image
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend/JobPortal                       # Folder containing frontend Dockerfile
+          file: ./frontend/JobPortal/frontend.Dockerfile                # Path to frontend Dockerfile
+          push: true
+          tags: namrafathima1102/docker-frontend:cicd # Your Docker Hub repo/tag
